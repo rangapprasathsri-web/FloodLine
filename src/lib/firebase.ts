@@ -47,7 +47,7 @@ const recaptchaSiteKey =
     : '';
 
 export const isFirebaseConfigured = Boolean(
-  firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId,
+  firebaseConfig.apiKey && firebaseConfig.projectId,
 );
 
 let firebaseApp: FirebaseApp | null = null;

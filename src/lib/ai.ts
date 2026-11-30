@@ -257,19 +257,25 @@ export async function checkLocalGeminiNanoAvailability(): Promise<{
 }
 
 /**
- * Strict grounding prompt constraining Gemini Nano & Cloud Do-Now to bundled checklist IDs.
+ * Strict, token-compact grounding prompt constraining Gemini Nano & Cloud Do-Now to bundled checklist IDs.
+ * Compact phrasing ensures all 25 IDs stay well inside Gemini Nano's on-device context window.
  */
 export function buildGroundedDoNowSystemPrompt(checklist: ChecklistItem[]): string {
-  const catalog = checklist.map((item) => `[${item.id}] (${item.category}) ${item.text}`).join('\n');
+  const catalog = checklist
+    .map((item) => {
+      const firstClause = item.text.split(/[;—]/)[0].trim();
+      const compact =
+        firstClause.length > 90 ? `${firstClause.slice(0, 87).trimEnd()}...` : firstClause;
+      return `${item.id}: ${compact}`;
+    })
+    .join('\n');
+
   return [
-    'You are FloodLine, an emergency flood safety assistant.',
-    'Select and adapt ONLY 3 urgent steps from the provided checklist IDs for the user\'s situation.',
+    'You are FloodLine, a flood safety assistant.',
+    'Pick and adapt ONLY 3 urgent steps from the checklist IDs below for the user situation.',
     'Do NOT invent medical, electrical, or rescue advice outside the list.',
-    'Keep each step concise, calm, direct, and actionable (1-2 sentences).',
-    'Output strictly as a valid JSON array of 3 objects with no extra prose:',
-    '[{"step": "...", "sourceId": "C04"}]',
-    '',
-    'VERIFIED CHECKLIST:',
+    'Output strictly valid JSON array of 3 items: [{"step":"...","sourceId":"C04"}]',
+    'CHECKLIST:',
     catalog,
   ].join('\n');
 }
@@ -916,7 +922,7 @@ export async function runFloodGuidance(
       route: 'STATIC_FALLBACK',
       reason: isOnline
         ? 'No local Gemini Nano model detected — deterministic verified checklist match'
-        : 'Offline & no local Gemini Nano model detected',
+        : 'Offline & local Gemini Nano unavailable',
       source: 'Bundled Verified Checklist',
       latencyMs: measureLatencyMs(startedAt),
       inputChars: trimmedInput.length,

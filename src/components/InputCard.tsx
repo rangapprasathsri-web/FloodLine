@@ -90,7 +90,7 @@ export const InputCard: React.FC<InputCardProps> = ({
               exceedsThreshold && isOnline ? 'text-[#1967D2] font-medium' : 'text-[#5F6368]'
             }`}
           >
-            {charCount} / {thresholdChars}
+            {charCount} / {thresholdChars} chars
           </span>
         </div>
       </div>

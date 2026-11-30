@@ -54,7 +54,7 @@ export const DoNowResult: React.FC<DoNowResultProps> = ({
           </span>
           <span className="inline-flex items-center gap-1 text-xs text-[#5F6368]">
             <CheckCircle2 className="w-3.5 h-3.5 text-[#1E8E3E]" strokeWidth={1.75} aria-hidden="true" />
-            <span>Grounded in verified checklist</span>
+            <span>Checklist-grounded</span>
           </span>
         </div>
       </div>
@@ -85,7 +85,7 @@ export const DoNowResult: React.FC<DoNowResultProps> = ({
                 {item.step}
               </p>
               <p className="mt-1.5 text-xs text-[#5F6368]">
-                Verified guideline {item.sourceId} · {item.category}
+                Ref: {item.sourceId} · {item.category}
               </p>
             </div>
           </li>

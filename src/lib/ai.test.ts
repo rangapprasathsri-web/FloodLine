@@ -159,7 +159,7 @@ test('Case 4: do_now falls back cleanly to STATIC_FALLBACK when offline & no loc
   if (result.kind === 'static_fallback') {
     assert.equal(result.telemetry.route, 'STATIC_FALLBACK');
     assert.equal(result.telemetry.source, 'Bundled Verified Checklist');
-    assert.equal(result.telemetry.reason, 'Offline & no local Gemini Nano model detected');
+    assert.equal(result.telemetry.reason, 'Offline & local Gemini Nano unavailable');
     assert.equal(result.steps.length, 3);
     assert.equal(result.checklist.length, 25);
   }

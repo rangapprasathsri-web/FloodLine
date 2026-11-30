@@ -64,7 +64,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
           {/* Right Controls: Status Pill Toggle + Routing Inspector + Optional PWA Install + Call 112 */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            {/* Interactive Online / Offline Status Pill */}
+            {/* Live Connectivity Status Pill (also toggles offline on compact screens) */}
             <button
               type="button"
               onClick={onToggleSimulateOffline}
@@ -92,10 +92,24 @@ export const TopBar: React.FC<TopBarProps> = ({
                 <span>Online</span>
               ) : (
                 <>
-                  <span className="hidden md:inline">Offline • On-Device Ready</span>
+                  <span className="hidden md:inline">Offline • On-Device</span>
                   <span className="md:hidden">Offline</span>
                 </>
               )}
+            </button>
+
+            {/* Dedicated Simulate Offline Toggle for Desktop Demos */}
+            <button
+              type="button"
+              onClick={onToggleSimulateOffline}
+              aria-pressed={simulateOffline}
+              className={`hidden lg:inline-flex items-center rounded-full px-3.5 min-h-[40px] text-[13px] font-medium whitespace-nowrap shrink-0 border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8] ${
+                simulateOffline
+                  ? 'bg-[#FEF7E0] text-[#B06000] border-[#F9AB00]/60 hover:bg-[#FEEFC3]'
+                  : 'bg-white text-[#3C4043] border-[#DADCE0] hover:bg-[#F8F9FA]'
+              }`}
+            >
+              {simulateOffline ? 'Go Online' : 'Simulate Offline'}
             </button>
 
             {/* Routing Inspector Trigger */}

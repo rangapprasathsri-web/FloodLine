@@ -97,13 +97,13 @@ export const StaticFallbackResult: React.FC<StaticFallbackResultProps> = ({
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF7E0] text-[#B06000] px-3 py-1 text-xs font-medium whitespace-nowrap">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-              <span>Verified Bundled Checklist</span>
+              <span>Bundled Checklist</span>
             </span>
             <span className="text-xs text-[#5F6368] tabular-nums">{telemetry.latencyMs}ms</span>
             <span aria-hidden="true" className="text-xs text-[#DADCE0]">
               ·
             </span>
-            <span className="text-xs text-[#5F6368]">Top 3 steps matched to your situation</span>
+            <span className="text-xs text-[#5F6368]">Checklist-grounded</span>
           </div>
         </div>
 
@@ -131,7 +131,7 @@ export const StaticFallbackResult: React.FC<StaticFallbackResultProps> = ({
                   {item.step}
                 </p>
                 <p className="mt-1.5 text-xs text-[#5F6368]">
-                  Verified guideline {item.sourceId} · {item.category}
+                  Ref: {item.sourceId} · {item.category}
                 </p>
               </div>
             </li>

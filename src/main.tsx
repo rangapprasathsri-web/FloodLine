@@ -1,15 +1,13 @@
 import { createRoot } from 'react-dom/client';
-import { registerSW } from 'virtual:pwa-register';
 import App from './App.tsx';
 import './index.css';
 
-// Register offline-first PWA service worker safely
+// Register cache-first offline Service Worker (public/sw.js)
 if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-  registerSW({
-    immediate: true,
-    onRegisterError(error) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch((error) => {
       console.warn('[FloodLine] Service worker registration skipped:', error);
-    },
+    });
   });
 }
 
