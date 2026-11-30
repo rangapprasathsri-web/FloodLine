@@ -1,0 +1,6 @@
+{
+  "name": "FloodLine",
+  "description": "Offline-first flood emergency assistant PWA using Firebase AI Logic hybrid inference.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
